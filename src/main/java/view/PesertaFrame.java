@@ -27,6 +27,8 @@ public class PesertaFrame extends javax.swing.JFrame {
     public PesertaFrame() {
         initComponents();
         
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        
         configureTable();
         loadTable();
         clearForm();
