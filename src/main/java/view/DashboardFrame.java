@@ -234,13 +234,11 @@ public class DashboardFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_miKelasActionPerformed
 
     private void miPendaftaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miPendaftaranActionPerformed
-        JOptionPane.showMessageDialog(this,
-        "Modul Pendaftaran sedang dikembangkan pada tahap project berikutnya.");
+        WindowManager.open(PendaftaranFrame.class, PendaftaranFrame::new);
     }//GEN-LAST:event_miPendaftaranActionPerformed
 
     private void miPembayaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miPembayaranActionPerformed
-        JOptionPane.showMessageDialog(this,
-        "Modul Pembayaran sedang dikembangkan pada tahap project berikutnya.");
+        WindowManager.open(PembayaranFrame.class, PembayaranFrame::new);
     }//GEN-LAST:event_miPembayaranActionPerformed
 
     private void miLaporanPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miLaporanPesertaActionPerformed

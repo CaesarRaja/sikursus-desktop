@@ -8,26 +8,29 @@ package app;
 import model.Instruktur;
 import model.Peserta;
 
-/**
- *
- * @author Asus
- */
 public class UjiValidasi {
     public static void main(String[] args) {
+        // Uji validasi lewat Instruktur (mewarisi Orang),
+        // karena Peserta model DAO tidak punya validasi.
         try {
-            Peserta p = new Peserta(1, "", "081234567890", "252001", "Informatika");
-            System.out.println(p.getNama());
+            Instruktur instrukturTidakValid = new Instruktur(
+                1, "", "081234567890", "Java Desktop");
+            System.out.println(instrukturTidakValid.getNama());
         } catch (IllegalArgumentException ex) {
             System.out.println("DITOLAK: " + ex.getMessage());
         }
 
         Peserta peserta = new Peserta(
-            1, "Ahmad Fauzan", "081234567801",
-            "252001", "Informatika");
+            "252001", "Ahmad Fauzan", "Laki-laki",
+            "Informatika", "081234567801", "ahmad@example.com");
         Instruktur instruktur = new Instruktur(
             2, "Dina Pratama", "081211110001",
             "Java Desktop");
-        System.out.println(peserta.getInfo());
+
+        System.out.println("PESERTA | " + peserta.getNama()
+            + " | HP: " + peserta.getNoHp()
+            + " | NIM: " + peserta.getNim()
+            + " | Prodi: " + peserta.getProdi());
         System.out.println(instruktur.getInfo());
     }
 }

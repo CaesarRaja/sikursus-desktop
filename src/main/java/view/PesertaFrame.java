@@ -168,7 +168,7 @@ public class PesertaFrame extends javax.swing.JFrame {
 
         btnCetak.setBackground(new java.awt.Color(0, 255, 204));
         btnCetak.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        btnCetak.setText("Cetak Semua");
+        btnCetak.setText("Cetak");
         btnCetak.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCetakActionPerformed(evt);
@@ -592,27 +592,7 @@ public class PesertaFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCariActionPerformed
 
     private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
-        try {
-        // Memanggil fungsi print bawaan JTable untuk mencetak data langsung
-        boolean complete = tblPeserta.print(
-            javax.swing.JTable.PrintMode.FIT_WIDTH, 
-            new java.text.MessageFormat("Laporan Data Peserta Kursus"), 
-            new java.text.MessageFormat("Halaman {0}")
-        );
-        
-        if (complete) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Pencetakan berhasil dimulai.");
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Pencetakan dibatalkan.");
-        }
-    } catch (java.awt.print.PrinterException ex) {
-        javax.swing.JOptionPane.showMessageDialog(
-            this, 
-            "Gagal mencetak: " + ex.getMessage(), 
-            "Printer Error", 
-            javax.swing.JOptionPane.ERROR_MESSAGE
-        );
-    }
+        report.ReportService.tampilkanLaporanPeserta();
     }//GEN-LAST:event_btnCetakActionPerformed
 
     /**

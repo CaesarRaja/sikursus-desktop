@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_peserta" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b4c38fb4-0172-47a3-995a-ff9c452ad26a">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SIKURSUS MySQL"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+    id_peserta,
+    nim,
+    nama,
+    jenis_kelamin,
+    prodi,
+    no_hp,
+    email
+FROM peserta
+ORDER BY nama ASC]]>
+	</queryString>
+	<field name="id_peserta" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_peserta"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_peserta"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<field name="nim" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nim"/>
+		<property name="com.jaspersoft.studio.field.label" value="nim"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<field name="nama" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nama"/>
+		<property name="com.jaspersoft.studio.field.label" value="nama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<field name="jenis_kelamin" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="jenis_kelamin"/>
+		<property name="com.jaspersoft.studio.field.label" value="jenis_kelamin"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<field name="prodi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="prodi"/>
+		<property name="com.jaspersoft.studio.field.label" value="prodi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<field name="no_hp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="no_hp"/>
+		<property name="com.jaspersoft.studio.field.label" value="no_hp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peserta"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="89" splitType="Stretch">
+			<staticText>
+				<reportElement x="191" y="0" width="173" height="30" uuid="7cc6f53b-bd24-4da2-9bcc-be94a8deea7e"/>
+				<text><![CDATA[LAPORAN DATA PESERTA KURSUS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="151" y="40" width="253" height="30" uuid="fa998ae3-5bdb-49c1-ad65-551ee7ae8bd6"/>
+				<text><![CDATA[SIKURSUS Desktop - Pemrograman Berorientasi Objek]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="0" width="30" height="30" uuid="29f1a9b7-129f-46c2-b0e9-57cf758643fc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="30" y="0" width="75" height="30" uuid="f2533de7-b26b-40a6-8328-81388aced37e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f935a088-a0f5-40c4-885e-5a969f03c0f0"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[Nim]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="105" y="0" width="125" height="30" uuid="55a3cfbc-33b5-446b-b9b6-5cbaf613ab72">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8a4c7b57-95ef-4bdb-8b14-5baaef3f5c1b"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[Nama]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="230" y="0" width="35" height="30" uuid="231e0e5a-38a1-4527-83e3-daa38363ef11">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="86f9fcb9-7028-4833-a439-71f7beed51ce"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[JK]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="265" y="0" width="90" height="30" uuid="9ede8788-b8f1-4fcb-8f01-b45af91c8716">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b2474cd5-b5ea-4872-b219-e4c5f5854839"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[Prodi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="355" y="0" width="90" height="30" uuid="51d0a1f2-03e6-4ff8-a075-3b45b9cbbdb1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1148b409-b941-4336-86c8-030d195186a8"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[No Hp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="445" y="0" width="110" height="30" uuid="f15f450c-83bf-4806-9650-158ea35cc0e3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b34d8d63-105d-4903-860d-9332429dd582"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<text><![CDATA[Email]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="0" y="0" width="30" height="30" uuid="12895dcb-d2b7-4d5e-b9a3-68771e8a47c1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="30" y="0" width="75" height="30" uuid="3493ce6e-a3cf-4b71-9ff3-c0ee894c7838">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f935a088-a0f5-40c4-885e-5a969f03c0f0"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{nim}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="105" y="0" width="125" height="30" uuid="a4521675-3e6c-4498-94d8-c9f94d39fa02">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8a4c7b57-95ef-4bdb-8b14-5baaef3f5c1b"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="0" width="35" height="30" uuid="6fe4f0c2-2cd9-4265-a2d2-695987196dfc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="86f9fcb9-7028-4833-a439-71f7beed51ce"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{jenis_kelamin}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="265" y="0" width="90" height="30" uuid="311cd9c5-4f7d-486f-91b1-fa584e3fc906">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b2474cd5-b5ea-4872-b219-e4c5f5854839"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{prodi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="355" y="0" width="90" height="30" uuid="d51871fb-d76c-4ee6-8cf6-15b503edcea9">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1148b409-b941-4336-86c8-030d195186a8"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{no_hp}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="445" y="0" width="110" height="30" uuid="d48ec097-8b3d-4b94-9a4a-e8c15a146a52">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b34d8d63-105d-4903-860d-9332429dd582"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{email}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="57" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="25" width="100" height="30" uuid="94610ce9-9f93-4ee3-99e8-3964e82ba67c"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement x="0" y="25" width="100" height="30" uuid="405066a9-06fb-46f4-a671-c0618e92f6f4"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
