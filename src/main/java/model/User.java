@@ -1,25 +1,29 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package model;
 
-/**
- *
- * @author Asus
- */
 public class User {
     private final int idUser;
-    private final String username;
-    private final String role;
+    private String username;
+    private String role;
     private final boolean aktif;
+    private String namaLengkap;
+    private String email;
+    private String noHp;
+    private String fotoProfil;
 
     public User(int idUser, String username, String role, boolean aktif) {
+        this(idUser, username, role, aktif, "", "", "", null);
+    }
+
+    public User(int idUser, String username, String role, boolean aktif,
+                String namaLengkap, String email, String noHp, String fotoProfil) {
         this.idUser = idUser;
         this.username = username;
         this.role = role;
         this.aktif = aktif;
+        this.namaLengkap = namaLengkap;
+        this.email = email;
+        this.noHp = noHp;
+        this.fotoProfil = fotoProfil;
     }
 
     public int getIdUser() {
@@ -30,8 +34,16 @@ public class User {
         return username;
     }
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     public String getRole() {
         return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 
     public boolean isAktif() {
@@ -40,5 +52,37 @@ public class User {
 
     public boolean isAdmin() {
         return "ADMIN".equalsIgnoreCase(role);
+    }
+
+    public String getNamaLengkap() {
+        return namaLengkap;
+    }
+
+    public void setNamaLengkap(String namaLengkap) {
+        this.namaLengkap = namaLengkap;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getNoHp() {
+        return noHp;
+    }
+
+    public void setNoHp(String noHp) {
+        this.noHp = noHp;
+    }
+
+    public String getFotoProfil() {
+        return fotoProfil;
+    }
+
+    public void setFotoProfil(String fotoProfil) {
+        this.fotoProfil = fotoProfil;
     }
 }

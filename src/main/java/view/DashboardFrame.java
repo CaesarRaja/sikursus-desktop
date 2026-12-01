@@ -67,6 +67,8 @@ public class DashboardFrame extends javax.swing.JFrame {
         miLogout = new javax.swing.JMenuItem();
         separator = new javax.swing.JMenuItem();
         miTutup = new javax.swing.JMenuItem();
+        menuAkun = new javax.swing.JMenu();
+        miProfil = new javax.swing.JMenuItem();
 
         miTentang.setText("Tentang Aplikasi");
         miTentang.addActionListener(new java.awt.event.ActionListener() {
@@ -188,6 +190,18 @@ public class DashboardFrame extends javax.swing.JFrame {
 
         jMenuBar1.add(menuKeluar);
 
+        menuAkun.setText("Akun");
+
+        miProfil.setText("Profil Saya");
+        miProfil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                miProfilActionPerformed(evt);
+            }
+        });
+        menuAkun.add(miProfil);
+
+        jMenuBar1.add(menuAkun);
+
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -283,6 +297,10 @@ public class DashboardFrame extends javax.swing.JFrame {
             "SIKURSUS Desktop\nProject PBO - Program Studi Informatika");
     }//GEN-LAST:event_miTentangActionPerformed
 
+    private void miProfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miProfilActionPerformed
+        WindowManager.open(ProfilSayaFrame.class, ProfilSayaFrame::new);
+    }//GEN-LAST:event_miProfilActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -364,6 +382,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JLabel lblRole;
     private javax.swing.JLabel lblUser;
+    private javax.swing.JMenu menuAkun;
     private javax.swing.JMenu menuKeluar;
     private javax.swing.JMenu menuLaporan;
     private javax.swing.JMenu menuMaster;
@@ -377,6 +396,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem miPembayaran;
     private javax.swing.JMenuItem miPendaftaran;
     private javax.swing.JMenuItem miPeserta;
+    private javax.swing.JMenuItem miProfil;
     private javax.swing.JMenuItem miRefresh;
     private javax.swing.JMenuItem miTentang;
     private javax.swing.JMenuItem miTutup;
