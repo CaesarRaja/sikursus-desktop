@@ -115,4 +115,39 @@ public class ReportService {
                     "Gagal mencetak laporan pembayaran: " + ex.getMessage());
         }
     }
+
+    // 4. Method untuk UAS II: Cetak Kuitansi Per Pembayaran berdasarkan ID terpilih
+    public static void cetakKuitansiPembayaran(int idPembayaran) {
+        try (Connection conn = Database.getConnection();
+             InputStream reportStream = ReportService.class
+                     .getResourceAsStream("/report/kuitansi_pembayaran.jasper")) {
+
+            if (reportStream == null) {
+                throw new IllegalStateException(
+                        "File kuitansi_pembayaran.jasper tidak ditemukan di /report/");
+            }
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("P_ID_PEMBAYARAN", idPembayaran);
+
+            JasperPrint print = JasperFillManager.fillReport(
+                    reportStream,
+                    params,
+                    conn
+            );
+
+            if (print.getPages().isEmpty()) {
+                JOptionPane.showMessageDialog(null,
+                        "Data kuitansi pembayaran tidak ditemukan.");
+                return;
+            }
+
+            JasperViewer.viewReport(print, false);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                    "Gagal mencetak kuitansi pembayaran: " + ex.getMessage());
+        }
+    }
 }

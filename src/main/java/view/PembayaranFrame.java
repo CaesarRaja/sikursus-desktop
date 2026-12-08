@@ -1,6 +1,7 @@
 package view;
 
 import config.Database;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -31,8 +32,23 @@ public class PembayaranFrame extends javax.swing.JFrame {
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                switch (columnIndex) {
+                    case 0:
+                        return Integer.class;
+                    case 1:
+                        return Date.class;
+                    case 6:
+                        return BigDecimal.class;
+                    default:
+                        return String.class;
+                }
+            }
         };
         tblPembayaran.setModel(tableModel);
+        tblPembayaran.setAutoCreateRowSorter(true);
     }
 
     private void loadDataPembayaran() {
@@ -79,6 +95,7 @@ public class PembayaranFrame extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         txtTanggalAkhir = new javax.swing.JTextField();
         btnCetakPembayaran = new javax.swing.JButton();
+        btnCetakKuitansi = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPembayaran = new javax.swing.JTable();
 
@@ -101,6 +118,13 @@ public class PembayaranFrame extends javax.swing.JFrame {
             }
         });
 
+        btnCetakKuitansi.setText("Cetak Kuitansi");
+        btnCetakKuitansi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCetakKuitansiActionPerformed(evt);
+            }
+        });
+
         tblPembayaran.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {},
             new String [] {
@@ -116,19 +140,21 @@ public class PembayaranFrame extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 820, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtTanggalAwal, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addComponent(txtTanggalAwal, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14)
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtTanggalAkhir, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtTanggalAkhir, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnCetakKuitansi, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnCetakPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(20, 20, 20))
         );
@@ -143,6 +169,7 @@ public class PembayaranFrame extends javax.swing.JFrame {
                     .addComponent(txtTanggalAwal, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3)
                     .addComponent(txtTanggalAkhir, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCetakKuitansi, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCetakPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
@@ -180,6 +207,21 @@ public class PembayaranFrame extends javax.swing.JFrame {
         }
     }
 
+    private void btnCetakKuitansiActionPerformed(java.awt.event.ActionEvent evt) {
+        int selectedRow = tblPembayaran.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Silakan pilih satu baris data pembayaran pada tabel terlebih dahulu!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Mengambil ID dari view index yang sedang tampil (aman meski tabel sedang di-sort)
+        int idPembayaran = Integer.parseInt(tblPembayaran.getValueAt(selectedRow, 0).toString());
+        ReportService.cetakKuitansiPembayaran(idPembayaran);
+    }
+
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
@@ -188,6 +230,7 @@ public class PembayaranFrame extends javax.swing.JFrame {
         });
     }
 
+    private javax.swing.JButton btnCetakKuitansi;
     private javax.swing.JButton btnCetakPembayaran;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
