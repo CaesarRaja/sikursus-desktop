@@ -26,7 +26,7 @@ INNER JOIN peserta ps ON p.id_peserta = ps.id_peserta
 INNER JOIN kelas kls ON p.id_kelas = kls.id_kelas
 INNER JOIN kursus krs ON kls.id_kursus = krs.id_kursus
 INNER JOIN instruktur ins ON kls.id_instruktur = ins.id_instruktur
-WHERE p.id_pendaftaran = $P{P_ID_PENDAFTARAN}
+WHERE ($P{P_ID_PENDAFTARAN} IS NULL OR p.id_pendaftaran = $P{P_ID_PENDAFTARAN})
 ORDER BY p.id_pendaftaran]]>
 	</queryString>
 	<field name="id_pendaftaran" class="java.lang.Integer">

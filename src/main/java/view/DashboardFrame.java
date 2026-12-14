@@ -60,6 +60,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         menuTransaksi = new javax.swing.JMenu();
         miPendaftaran = new javax.swing.JMenuItem();
         miPembayaran = new javax.swing.JMenuItem();
+        miKehadiran = new javax.swing.JMenuItem();
         menuLaporan = new javax.swing.JMenu();
         miLaporanPeserta = new javax.swing.JMenuItem();
         miLaporanPendaftaran = new javax.swing.JMenuItem();
@@ -144,6 +145,14 @@ public class DashboardFrame extends javax.swing.JFrame {
             }
         });
         menuTransaksi.add(miPembayaran);
+
+        miKehadiran.setText("Kehadiran");
+        miKehadiran.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                miKehadiranActionPerformed(evt);
+            }
+        });
+        menuTransaksi.add(miKehadiran);
 
         jMenuBar1.add(menuTransaksi);
 
@@ -256,13 +265,11 @@ public class DashboardFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_miPembayaranActionPerformed
 
     private void miLaporanPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miLaporanPesertaActionPerformed
-        JOptionPane.showMessageDialog(this,
-        "Modul laporan diaktifkan pada Pertemuan 12 dengan Jaspersoft Studio.");
+        report.ReportService.tampilkanLaporanPeserta();
     }//GEN-LAST:event_miLaporanPesertaActionPerformed
 
     private void miLaporanPendaftaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miLaporanPendaftaranActionPerformed
-        JOptionPane.showMessageDialog(this,
-        "Modul laporan diaktifkan pada Pertemuan 12 dengan Jaspersoft Studio.");
+        report.ReportService.tampilkanSemuaLaporanPendaftaran();
     }//GEN-LAST:event_miLaporanPendaftaranActionPerformed
 
     private void miLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miLogoutActionPerformed
@@ -300,6 +307,10 @@ public class DashboardFrame extends javax.swing.JFrame {
     private void miProfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miProfilActionPerformed
         WindowManager.open(ProfilSayaFrame.class, ProfilSayaFrame::new);
     }//GEN-LAST:event_miProfilActionPerformed
+
+    private void miKehadiranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miKehadiranActionPerformed
+        WindowManager.open(KehadiranFrame.class, KehadiranFrame::new);
+    }//GEN-LAST:event_miKehadiranActionPerformed
 
     /**
      * @param args the command line arguments
@@ -388,6 +399,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JMenu menuMaster;
     private javax.swing.JMenu menuTransaksi;
     private javax.swing.JMenuItem miInstruktur;
+    private javax.swing.JMenuItem miKehadiran;
     private javax.swing.JMenuItem miKelas;
     private javax.swing.JMenuItem miKursus;
     private javax.swing.JMenuItem miLaporanPendaftaran;

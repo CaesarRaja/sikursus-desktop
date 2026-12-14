@@ -7,25 +7,29 @@ import java.sql.Date;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JOptionPane;
+import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.view.JasperViewer;
 
 public class ReportService {
 
-    // 1. Method untuk PesertaFrame (Pertemuan sebelumnya)
+    // 1. Method untuk PesertaFrame & DashboardFrame: Cetak Semua Laporan Peserta
     public static void tampilkanLaporanPeserta() {
         try (Connection conn = Database.getConnection();
-             InputStream reportStream = ReportService.class
-                     .getResourceAsStream("/report/laporan_peserta.jasper")) {
+             InputStream jrxmlStream = ReportService.class
+                     .getResourceAsStream("/report/laporan_peserta.jrxml")) {
 
-            if (reportStream == null) {
+            if (jrxmlStream == null) {
                 throw new IllegalStateException(
-                        "File laporan_peserta.jasper tidak ditemukan di /report/");
+                        "File laporan_peserta.jrxml tidak ditemukan di /report/");
             }
 
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
+
             JasperPrint print = JasperFillManager.fillReport(
-                    reportStream,
+                    jasperReport,
                     new HashMap<>(),
                     conn
             );
@@ -45,22 +49,24 @@ public class ReportService {
         }
     }
 
-    // 2. Method untuk Tahap 7: Cetak Laporan Pendaftaran berdasarkan ID terpilih
+    // 2A. Method untuk PendaftaranFrame: Cetak Laporan Pendaftaran berdasarkan ID terpilih
     public static void cetakPendaftaran(int idPendaftaran) {
         try (Connection conn = Database.getConnection();
-             InputStream reportStream = ReportService.class
-                     .getResourceAsStream("/report/laporan_pendaftaran.jasper")) {
+             InputStream jrxmlStream = ReportService.class
+                     .getResourceAsStream("/report/laporan_pendaftaran.jrxml")) {
 
-            if (reportStream == null) {
+            if (jrxmlStream == null) {
                 throw new IllegalStateException(
-                        "File laporan_pendaftaran.jasper tidak ditemukan di /report/");
+                        "File laporan_pendaftaran.jrxml tidak ditemukan di /report/");
             }
+
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
 
             Map<String, Object> params = new HashMap<>();
             params.put("P_ID_PENDAFTARAN", idPendaftaran);
 
             JasperPrint print = JasperFillManager.fillReport(
-                    reportStream,
+                    jasperReport,
                     params,
                     conn
             );
@@ -80,23 +86,62 @@ public class ReportService {
         }
     }
 
-    // 3. Method untuk Tahap 8: Cetak Laporan Pembayaran berdasarkan rentang tanggal
+    // 2B. Method tambahan untuk DashboardFrame: Cetak Semua Laporan Pendaftaran
+    public static void tampilkanSemuaLaporanPendaftaran() {
+        try (Connection conn = Database.getConnection();
+             InputStream jrxmlStream = ReportService.class
+                     .getResourceAsStream("/report/laporan_pendaftaran.jrxml")) {
+
+            if (jrxmlStream == null) {
+                throw new IllegalStateException(
+                        "File laporan_pendaftaran.jrxml tidak ditemukan di /report/");
+            }
+
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("P_ID_PENDAFTARAN", null);
+
+            JasperPrint print = JasperFillManager.fillReport(
+                    jasperReport,
+                    params,
+                    conn
+            );
+
+            if (print.getPages().isEmpty()) {
+                JOptionPane.showMessageDialog(null,
+                        "Data laporan pendaftaran kosong.");
+                return;
+            }
+
+            JasperViewer.viewReport(print, false);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                    "Gagal mencetak laporan pendaftaran: " + ex.getMessage());
+        }
+    }
+
+    // 3. Method untuk PembayaranFrame: Cetak Laporan Pembayaran berdasarkan rentang tanggal
     public static void cetakPembayaran(Date tanggalAwal, Date tanggalAkhir) {
         try (Connection conn = Database.getConnection();
-             InputStream reportStream = ReportService.class
-                     .getResourceAsStream("/report/laporan_pembayaran.jasper")) {
+             InputStream jrxmlStream = ReportService.class
+                     .getResourceAsStream("/report/laporan_pembayaran.jrxml")) {
 
-            if (reportStream == null) {
+            if (jrxmlStream == null) {
                 throw new IllegalStateException(
-                        "File laporan_pembayaran.jasper tidak ditemukan di /report/");
+                        "File laporan_pembayaran.jrxml tidak ditemukan di /report/");
             }
+
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
 
             Map<String, Object> params = new HashMap<>();
             params.put("P_TANGGAL_AWAL", tanggalAwal);
             params.put("P_TANGGAL_AKHIR", tanggalAkhir);
 
             JasperPrint print = JasperFillManager.fillReport(
-                    reportStream,
+                    jasperReport,
                     params,
                     conn
             );
@@ -116,22 +161,24 @@ public class ReportService {
         }
     }
 
-    // 4. Method untuk UAS II: Cetak Kuitansi Per Pembayaran berdasarkan ID terpilih
+    // 4. Method untuk PembayaranFrame: Cetak Kuitansi Per Pembayaran berdasarkan ID terpilih
     public static void cetakKuitansiPembayaran(int idPembayaran) {
         try (Connection conn = Database.getConnection();
-             InputStream reportStream = ReportService.class
-                     .getResourceAsStream("/report/kuitansi_pembayaran.jasper")) {
+             InputStream jrxmlStream = ReportService.class
+                     .getResourceAsStream("/report/kuitansi_pembayaran.jrxml")) {
 
-            if (reportStream == null) {
+            if (jrxmlStream == null) {
                 throw new IllegalStateException(
-                        "File kuitansi_pembayaran.jasper tidak ditemukan di /report/");
+                        "File kuitansi_pembayaran.jrxml tidak ditemukan di /report/");
             }
+
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
 
             Map<String, Object> params = new HashMap<>();
             params.put("P_ID_PEMBAYARAN", idPembayaran);
 
             JasperPrint print = JasperFillManager.fillReport(
-                    reportStream,
+                    jasperReport,
                     params,
                     conn
             );
